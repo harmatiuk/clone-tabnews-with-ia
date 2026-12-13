@@ -17,3 +17,4 @@ As versões das dependências estão no `package.json`.
 - `npm run dev` — servidor de desenvolvimento
 - `npm run build` — build de produção
 - `npm start` — servidor de produção
+- `npm run lint` — verifica o código com ESLint
