@@ -18,3 +18,5 @@ As versões das dependências estão no `package.json`.
 - `npm run build` — build de produção
 - `npm start` — servidor de produção
 - `npm run lint` — verifica o código com ESLint
+- `npm run format` — formata o código com Prettier
+- `npm run format:check` — verifica a formatação sem alterar arquivos

@@ -1,0 +1,6 @@
+# Skills instaladas por ferramenta externa (não editar manualmente)
+.agents
+.claude
+skills-lock.json
+
+package-lock.json
