@@ -7,7 +7,29 @@ body {
   font-family: system-ui, sans-serif;
 }
 
+main {
+  max-width: 40rem;
+  padding: 2rem;
+  text-align: center;
+}
+
 h1 {
   font-size: clamp(2rem, 6vw, 4.5rem);
-  text-align: center;
+  margin: 0 0 1rem;
+}
+
+.lead {
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.stats {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 2rem 0 1rem;
+}
+
+a {
+  color: #0969da;
+  font-weight: 500;
 }
