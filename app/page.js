@@ -51,7 +51,11 @@ export default function Home() {
       <Suspense fallback={statsFallback}>
         <TotalContents />
       </Suspense>
-      <a href="https://www.tabnews.com.br" target="_blank" rel="noopener noreferrer">
+      <a
+        href="https://www.tabnews.com.br"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Acesse o TabNews oficial
       </a>
     </main>
