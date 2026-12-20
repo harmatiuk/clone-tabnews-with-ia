@@ -28,3 +28,9 @@ describe("GET /api/v1/status", () => {
     );
   });
 });
+
+describe("GET /api/v1/status sem asserção", () => {
+  test("apenas faz a requisição", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
+});
