@@ -20,3 +20,19 @@ As versões das dependências estão no `package.json`.
 - `npm run lint` — verifica o código com ESLint
 - `npm run format` — formata o código com Prettier
 - `npm run format:check` — verifica a formatação sem alterar arquivos
+- `npm run services:up` — sobe o PostgreSQL local no Docker (`infra/compose.yaml`)
+- `npm run services:stop` — para o container do banco
+- `npm run services:down` — remove o container do banco (os dados ficam no volume)
+- `npm test` — faz o build, sobe o servidor, roda os testes com Vitest e desliga o servidor (requer o banco rodando)
+- `npm run test:watch` — roda o Vitest em modo watch (requer `npm run build` antes)
+
+## Banco de dados
+
+- PostgreSQL rodando no Docker, configurado em `infra/compose.yaml`.
+- As credenciais locais ficam em `.env.development` (fora do Git): `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD` e `POSTGRES_DB`.
+- O acesso ao banco passa por `infra/database.js`.
+
+## Regras
+
+- **Toda rota precisa de um teste E2E.** O teste deve fazer requisições HTTP ao servidor de verdade (iniciado pelo `tests/global-setup.mjs`), que por sua vez acessa o banco de dados de verdade. Não use mocks do servidor nem do banco.
+- Os testes ficam em `tests/integration/`, espelhando o caminho da rota (ex.: `/api/v1/status` → `tests/integration/api/v1/status/get.test.js`).

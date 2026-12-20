@@ -1,5 +1,13 @@
 import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
+
+// O "next start" só carrega os arquivos .env de produção. Localmente as
+// credenciais do banco ficam no .env.development; no CI elas já vêm do
+// ambiente, e variáveis já definidas não são sobrescritas.
+if (existsSync(".env.development")) {
+  process.loadEnvFile(".env.development");
+}
 
 const require = createRequire(import.meta.url);
 const NEXT_BIN = require.resolve("next/dist/bin/next");
