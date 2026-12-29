@@ -36,3 +36,5 @@ As versões das dependências estão no `package.json`.
 
 - **Toda rota precisa de um teste E2E.** O teste deve fazer requisições HTTP ao servidor de verdade (iniciado pelo `tests/global-setup.mjs`), que por sua vez acessa o banco de dados de verdade. Não use mocks do servidor nem do banco.
 - Os testes ficam em `tests/integration/`, espelhando o caminho da rota (ex.: `/api/v1/status` → `tests/integration/api/v1/status/get.test.js`).
+- **Siga o GitHub Flow.** Toda mudança começa em uma branch nova criada a partir da `main` atualizada (`git switch main && git pull` antes de `git switch -c <branch>`). Nunca faça commit direto na `main`; a mudança entra por Pull Request.
+- **Depois do merge, apague a branch** local (`git branch -d <branch>`) e remota (`git push origin --delete <branch>`), e volte para a `main` atualizada.
