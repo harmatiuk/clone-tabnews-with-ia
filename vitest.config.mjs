@@ -5,5 +5,8 @@ export default defineConfig({
     include: ["tests/**/*.test.{js,mjs}"],
     globalSetup: ["tests/global-setup.mjs"],
     testTimeout: 15_000,
+    expect: {
+      requireAssertions: true,
+    },
   },
 });
